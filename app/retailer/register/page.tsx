@@ -39,6 +39,8 @@ const PAYOUT_CYCLES = ["Weekly (Every Wednesday)", "Bi-weekly", "Monthly"];
 
 export default function RetailerRegisterPage() {
   const [step, setStep] = useState(1);
+  const [logoUrl, setLogoUrl] = useState<string>();
+  const [coverUrl, setCoverUrl] = useState<string>();
   const [documentUrls, setDocumentUrls] = useState<string[]>([]);
   const [submitting, setSubmitting] = useState(false);
   const [checkingEmail, setCheckingEmail] = useState(false);
@@ -105,6 +107,8 @@ export default function RetailerRegisterPage() {
         yearsInBusiness: v3.yearsInBusiness,
         monthlyRevenue: v3.monthlyRevenue,
         documentUrls,
+        logoUrl,
+        coverUrl,
         accountHolderName: values5.accountHolderName,
         bankName: values5.bankName,
         accountNumber: values5.accountNumber,
@@ -215,8 +219,8 @@ export default function RetailerRegisterPage() {
               </div>
             </div>
             <div className="grid grid-cols-2 gap-4">
-              <FileUploadBox label="Upload Logo" hint="JPEG, PNG (Max 2MB)" purpose="RETAILER_LOGO" />
-              <FileUploadBox label="Upload Banner" hint="JPEG, PNG (Max 5MB)" purpose="RETAILER_COVER" />
+              <FileUploadBox label="Upload Logo" hint="JPEG, PNG (Max 2MB)" purpose="RETAILER_LOGO" onUploaded={(files) => setLogoUrl(files[0]?.url)} />
+              <FileUploadBox label="Upload Banner" hint="JPEG, PNG (Max 5MB)" purpose="RETAILER_COVER" onUploaded={(files) => setCoverUrl(files[0]?.url)} />
             </div>
             <div className="flex gap-4">
               <Button type="button" variant="secondary" size="lg" className="h-12 flex-1" onClick={() => setStep(1)}>← Back</Button>
