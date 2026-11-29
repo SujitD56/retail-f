@@ -13,7 +13,7 @@ import { useSavedRetailersStore } from "@/lib/store/saved-retailers";
 import { useMounted } from "@/lib/hooks/use-mounted";
 import { useRequireAuth } from "@/lib/hooks/use-require-auth";
 
-export function RetailerProfileHero({ retailer }: { retailer: Retailer }) {
+export function RetailerProfileHero({ retailer, collectionsCount }: { retailer: Retailer; collectionsCount: number }) {
   const { toast } = useToast();
   const [shareOpen, setShareOpen] = useState(false);
   const mounted = useMounted();
@@ -76,7 +76,7 @@ export function RetailerProfileHero({ retailer }: { retailer: Retailer }) {
 
       <div className="relative z-10 flex flex-wrap gap-12">
         <Stat value={`${retailer.productCount.toLocaleString("en-IN")}+`} label="Products" />
-        <Stat value="48" label="Collections" />
+        <Stat value={String(collectionsCount)} label="Collections" />
         <Stat value={`${(retailer.ordersFulfilled ?? 3200).toLocaleString("en-IN")}+`} label="Orders Fulfilled" />
       </div>
     </section>

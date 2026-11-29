@@ -31,6 +31,21 @@ export interface Retailer {
   ordersFulfilled?: number;
 }
 
+/**
+ * `Retailer` plus bank/payout fields, returned only by `GET /retailers/me`
+ * for the authenticated retailer viewing their own Settings page. The
+ * account number is always pre-masked server-side — never the full value.
+ */
+export interface RetailerSettingsProfile extends Retailer {
+  accountHolderName: string;
+  bankName: string;
+  maskedAccountNumber: string;
+  ifsc: string;
+  accountType: string;
+  upi: string;
+  payoutCycle: string;
+}
+
 export interface ProductImage {
   url: string;
   alt: string;

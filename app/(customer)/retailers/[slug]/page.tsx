@@ -32,17 +32,16 @@ export default async function RetailerProfilePage({ params }: { params: Promise<
     getRetailerRatingBreakdown(retailer.id),
   ]);
 
+  const storeCollections = collections.filter((c) => c.productIds.some((id) => products.some((p) => p.id === id)));
+
   return (
     <div>
       <div className="px-5 pt-6 sm:px-10 lg:px-20">
         <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Retailers", href: "/retailers" }, { label: retailer.name }]} />
       </div>
-      <RetailerProfileHero retailer={retailer} />
+      <RetailerProfileHero retailer={retailer} collectionsCount={storeCollections.length} />
       <StorySection retailer={retailer} />
-      <StoreCollections
-        collections={collections.filter((c) => c.productIds.some((id) => products.some((p) => p.id === id)))}
-        retailerId={retailer.id}
-      />
+      <StoreCollections collections={storeCollections} retailerId={retailer.id} />
       <RetailerProductsSection products={products} retailerName={retailer.name} />
       <RetailerTrustSection />
       <RetailerReviewsSection breakdown={breakdown} reviews={reviews} />
