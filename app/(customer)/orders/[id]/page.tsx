@@ -7,7 +7,7 @@ import { Check, Download, HelpCircle, Package, ShieldCheck, XCircle } from "luci
 import { useOrdersStore } from "@/lib/store/orders";
 import { getProductsByIds } from "@/lib/data/products-client";
 import { payForOrder } from "@/lib/payments/razorpay";
-import { api } from "@/lib/api/client";
+import { api, ApiError } from "@/lib/api/client";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { StatusPill } from "@/components/ui/status-pill";
 import { Button } from "@/components/ui/button";
@@ -137,8 +137,13 @@ export default function OrderTrackingPage() {
       const updated = await cancelOrder(order.id);
       setOrder(updated);
       toast({ title: "Order cancelled", variant: "success" });
-    } catch {
-      toast({ title: "Couldn't cancel this order", description: "It may have already shipped.", variant: "error" });
+    } catch (err) {
+      console.error("Cancel order failed", err);
+      toast({
+        title: "Couldn't cancel this order",
+        description: err instanceof ApiError ? err.message : "It may have already shipped.",
+        variant: "error",
+      });
     } finally {
       setCancelling(false);
     }
