@@ -135,7 +135,10 @@ export interface Order {
   estimatedDelivery: string;
   subtotal: number;
   shipping: number;
-  tax: number;
+  tax: number; // = cgst + sgst, or igst
+  cgst: number;
+  sgst: number;
+  igst: number;
   total: number;
   shippingAddress: Address;
   tracking: OrderTrackingStep[];

@@ -16,7 +16,9 @@ import { formatINR } from "@/lib/utils";
 import type { Product, Retailer } from "@/types";
 
 const SHIPPING_PER_RETAILER = 150;
-const TAX_RATE = 0.18;
+// GST on handloom sarees: 5% total, split evenly between CGST and SGST.
+const CGST_RATE = 0.025;
+const SGST_RATE = 0.025;
 
 export default function CartPage() {
   const mounted = useMounted();
@@ -86,7 +88,9 @@ export default function CartPage() {
   const selectedRetailerCount = new Set(selectedItems.map((e) => e.product.retailerId)).size;
   const subtotal = selectedItems.reduce((sum, { item, product }) => sum + product.price * item.quantity, 0);
   const shipping = selectedRetailerCount * SHIPPING_PER_RETAILER;
-  const tax = Math.round(subtotal * TAX_RATE);
+  const cgst = Math.round(subtotal * CGST_RATE);
+  const sgst = Math.round(subtotal * SGST_RATE);
+  const tax = cgst + sgst;
   const total = subtotal + shipping + tax;
 
   if (resolvedItems.length === 0) {
@@ -167,7 +171,8 @@ export default function CartPage() {
           <div className="flex flex-col gap-4 text-sm">
             <Row label="Subtotal" value={formatINR(subtotal)} />
             <Row label="Estimated Shipping" value={formatINR(shipping)} />
-            <Row label="Tax (GST 18%)" value={formatINR(tax)} />
+            <Row label="CGST (2.5%)" value={formatINR(cgst)} />
+            <Row label="SGST (2.5%)" value={formatINR(sgst)} />
             <div className="h-px w-full bg-cream-300" />
             <div className="flex items-center justify-between font-bold">
               <span className="text-base text-ink-900">Estimated Total</span>

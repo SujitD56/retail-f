@@ -27,8 +27,15 @@ import type { Product, Retailer } from "@/types";
 
 const STEPS = ["Address", "Delivery", "Payment", "Review"];
 const SHIPPING_PER_RETAILER = 150;
-const TAX_RATE = 0.18;
+// GST on handloom sarees: 5% total. Shipping within Karnataka (where every
+// retailer here is registered) splits it into CGST + SGST; shipping to any
+// other state charges the same 5% as IGST instead.
+const GST_RATE = 0.05;
 const emptyAddress: AddressValues = { fullName: "", line1: "", city: "", state: "", postalCode: "", phone: "" };
+
+function isIntraStateOrder(state: string) {
+  return state.trim().toLowerCase() === "karnataka";
+}
 
 export default function CheckoutPage() {
   return (
@@ -108,7 +115,14 @@ function CheckoutPageContent() {
   const retailerCount = new Set(resolvedItems.map((e) => e.product.retailerId)).size;
   const subtotal = resolvedItems.reduce((sum, { item, product }) => sum + product.price * item.quantity, 0);
   const shipping = retailerCount * SHIPPING_PER_RETAILER + (delivery === "express" ? 250 : 0);
-  const tax = Math.round(subtotal * TAX_RATE);
+  // Before the address step completes, estimate as intra-state (Karnataka) —
+  // the common case for this marketplace — then recompute once a real
+  // shipping state is known.
+  const intraState = !address || isIntraStateOrder(address.state);
+  const cgst = intraState ? Math.round(subtotal * (GST_RATE / 2)) : 0;
+  const sgst = intraState ? Math.round(subtotal * (GST_RATE / 2)) : 0;
+  const igst = intraState ? 0 : Math.round(subtotal * GST_RATE);
+  const tax = cgst + sgst + igst;
   const total = subtotal + shipping + tax;
 
   const {
@@ -460,7 +474,14 @@ function CheckoutPageContent() {
         <div className="flex flex-col gap-3 text-sm">
           <Row label="Subtotal" value={formatINR(subtotal)} />
           <Row label="Shipping" value={formatINR(shipping)} />
-          <Row label="Tax (GST 18%)" value={formatINR(tax)} />
+          {intraState ? (
+            <>
+              <Row label="CGST (2.5%)" value={formatINR(cgst)} />
+              <Row label="SGST (2.5%)" value={formatINR(sgst)} />
+            </>
+          ) : (
+            <Row label="IGST (5%)" value={formatINR(igst)} />
+          )}
           <div className="h-px w-full bg-cream-300" />
           <div className="flex items-center justify-between font-bold">
             <span className="text-ink-900">Total Paid</span>

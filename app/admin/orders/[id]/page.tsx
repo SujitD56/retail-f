@@ -33,6 +33,9 @@ interface AdminOrderDetail {
   subtotal: number;
   shipping: number;
   tax: number;
+  cgst: number;
+  sgst: number;
+  igst: number;
   total: number;
   shippingAddress: { fullName: string; line1: string; city: string; state: string; postalCode: string; phone: string };
   customer: { name: string; email: string; phone: string };
@@ -177,10 +180,23 @@ export default function AdminOrderDetailPage() {
                 <span>Shipping</span>
                 <span>{formatINR(order.shipping)}</span>
               </div>
-              <div className="flex justify-between">
-                <span>Tax</span>
-                <span>{formatINR(order.tax)}</span>
-              </div>
+              {order.igst > 0 ? (
+                <div className="flex justify-between">
+                  <span>IGST (5%)</span>
+                  <span>{formatINR(order.igst)}</span>
+                </div>
+              ) : (
+                <>
+                  <div className="flex justify-between">
+                    <span>CGST (2.5%)</span>
+                    <span>{formatINR(order.cgst)}</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>SGST (2.5%)</span>
+                    <span>{formatINR(order.sgst)}</span>
+                  </div>
+                </>
+              )}
               <div className="mt-2 flex justify-between border-t border-cream-300 pt-2 font-semibold text-ink-900">
                 <span>Total</span>
                 <span>{formatINR(order.total)}</span>
