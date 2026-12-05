@@ -5,14 +5,14 @@ import { Button } from "@/components/ui/button";
 
 export function Hero() {
   return (
-    <section className="relative flex h-[340px] items-center px-5 sm:px-10 lg:px-20">
+    <section className="relative flex h-[340px] items-center px-5 sm:px-10 md:h-[400px] lg:h-[460px] lg:px-20">
       <Image
         src="/images/customer/hero-banner.png"
         alt="Weaver draping an Ilkal saree"
         fill
         priority
         sizes="100vw"
-        className="object-cover"
+        className="object-cover object-[50%_15%]"
       />
       <div className="absolute inset-0 bg-black/45" />
       <div className="relative z-10 flex max-w-[720px] flex-col gap-5">

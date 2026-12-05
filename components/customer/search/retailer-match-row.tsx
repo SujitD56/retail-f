@@ -16,7 +16,7 @@ export function RetailerMatchRow({ retailers }: { retailers: Retailer[] }) {
           <div key={r.id} className="flex flex-col gap-3 rounded-lg border border-cream-300 bg-white p-4 sm:flex-row sm:items-center sm:gap-4 sm:p-5">
             <div className="flex items-center gap-3 sm:contents">
               <div className="relative size-10 shrink-0 overflow-hidden rounded-pill border border-cream-300 bg-cream-100">
-                <Image src={r.logoUrl} alt={r.name} fill sizes="40px" className="object-cover" />
+                <Image src={r.logoUrl} alt={r.name} fill sizes="40px" className="object-contain p-1" />
               </div>
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-1.5">

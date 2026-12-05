@@ -9,8 +9,8 @@ export function RetailerMiniCard({ retailer }: { retailer: Retailer }) {
     <div className="flex flex-col gap-4 rounded-lg border border-cream-300 bg-cream-200 p-6">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-4">
-          <div className="relative size-12 shrink-0 overflow-hidden rounded-full border-2 border-cream-300">
-            <Image src={retailer.logoUrl} alt={retailer.name} fill sizes="48px" className="object-cover" />
+          <div className="relative size-12 shrink-0 overflow-hidden rounded-full border-2 border-cream-300 bg-white">
+            <Image src={retailer.logoUrl} alt={retailer.name} fill sizes="48px" className="object-contain p-1" />
           </div>
           <div>
             <div className="flex items-center gap-1.5">

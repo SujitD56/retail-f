@@ -27,8 +27,8 @@ export function RetailerProfileHero({ retailer, collectionsCount }: { retailer: 
       <div className="absolute inset-0 bg-black/55" />
 
       <div className="relative z-10 flex flex-col items-start gap-6 sm:flex-row sm:items-center">
-        <div className="relative size-28 shrink-0 overflow-hidden rounded-full border-4 border-white">
-          <Image src={retailer.logoUrl} alt={retailer.name} fill sizes="112px" className="object-cover" />
+        <div className="relative size-28 shrink-0 overflow-hidden rounded-full border-4 border-white bg-white">
+          <Image src={retailer.logoUrl} alt={retailer.name} fill sizes="112px" className="object-contain p-2" />
         </div>
         <div className="flex flex-1 flex-col gap-3">
           <div className="flex items-center gap-3">

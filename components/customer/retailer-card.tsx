@@ -39,7 +39,7 @@ export function RetailerCard({ retailer, previewProducts }: { retailer: Retailer
         <div className="flex items-center gap-4">
           <div className="relative size-14 shrink-0 overflow-hidden rounded-full border-[3px] border-white bg-cream-100 shadow-card">
             {retailer.logoUrl && (
-              <Image src={retailer.logoUrl} alt={retailer.name} fill sizes="56px" className="object-cover" />
+              <Image src={retailer.logoUrl} alt={retailer.name} fill sizes="56px" className="object-contain p-1" />
             )}
           </div>
           <div className="min-w-0 flex-1">
