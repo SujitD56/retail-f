@@ -20,9 +20,13 @@ export function RetailerCard({ retailer, previewProducts }: { retailer: Retailer
   return (
     <div className="flex flex-1 flex-col overflow-hidden rounded-xl border border-cream-300 bg-white">
       <div className="relative h-40 w-full bg-cream-100">
-        {retailer.coverUrl && (
-          <Image src={retailer.coverUrl} alt="" fill sizes="33vw" className="object-cover" />
-        )}
+        <Image
+          src={retailer.coverUrl || "/images/customer/hero-banner.png"}
+          alt=""
+          fill
+          sizes="33vw"
+          className="object-cover object-[50%_15%]"
+        />
         <button
           type="button"
           aria-label={saved ? "Unfollow retailer" : "Add retailer to wishlist"}
