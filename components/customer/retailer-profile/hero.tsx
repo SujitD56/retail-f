@@ -23,7 +23,14 @@ export function RetailerProfileHero({ retailer, collectionsCount }: { retailer: 
 
   return (
     <section className="relative flex flex-col gap-6 px-5 pb-12 pt-28 sm:px-10 lg:px-20">
-      <Image src={retailer.heroImageUrl ?? retailer.coverUrl} alt="" fill priority sizes="100vw" className="object-cover" />
+      <Image
+        src={retailer.heroImageUrl || retailer.coverUrl || "/images/customer/hero-banner.png"}
+        alt=""
+        fill
+        priority
+        sizes="100vw"
+        className="object-cover object-[50%_15%]"
+      />
       <div className="absolute inset-0 bg-black/55" />
 
       <div className="relative z-10 flex flex-col items-start gap-6 sm:flex-row sm:items-center">

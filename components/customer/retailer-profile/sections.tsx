@@ -23,7 +23,13 @@ export function StorySection({ retailer }: { retailer: Retailer }) {
         </div>
       </div>
       <div className="relative h-[360px] w-full flex-1 overflow-hidden rounded-lg">
-        <Image src={retailer.storyImageUrl ?? retailer.coverUrl} alt="" fill sizes="(min-width: 1024px) 45vw, 90vw" className="object-cover" />
+        <Image
+          src={retailer.storyImageUrl || retailer.coverUrl || "/images/customer/hero-banner.png"}
+          alt=""
+          fill
+          sizes="(min-width: 1024px) 45vw, 90vw"
+          className="object-cover"
+        />
       </div>
     </section>
   );
